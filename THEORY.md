@@ -401,10 +401,13 @@ be the *least* clean. Suggestive, not rigorous.
 ### 4.4 The sparsity/faithfulness frontier (phase 3)
 
 Raise `λ` → sparser features → cleaner but lower CE-recovered (L1 0.02→0.2 takes
-L0 70→7, CE-recovered 98%→85%). **Honesty note:** in the code this frontier is a
-*hardcoded* table (`FRONTIER = [...]`), re-plotted rather than recomputed — unlike
-Phase 2's frontier, which is genuinely swept. Treat the phase-3 frontier figure
-as illustrative.
+L0 down and CE-recovered with it). This frontier is **computed live**
+(`compute_frontier` in [`phase3_sae.py`](src/phase3_sae.py)): a fresh SAE is
+trained at each L1 and its real L0 / R² / CE-recovered are measured, reusing the
+loaded model, the collected activations, and the already-trained operating-point
+SAE so the sweep costs only one extra SAE training per L1 value. (Earlier versions
+of this project hardcoded the frontier table; it is now genuinely swept, like
+Phase 2's frontier.)
 
 ---
 
@@ -447,8 +450,9 @@ verification is impossible.
   trivially saturate.
 - Every single-seed number carries a ±0.06–0.08 seed error bar — treat them as
   "≈0.9," not exact.
-- Phase-3's 92.3% is in-sample against a generous mean-ablation floor; its
-  frontier figure is hardcoded.
+- Phase-3's 92.3% is in-sample against a generous mean-ablation floor. (The
+  frontier is now computed live rather than hardcoded, but the CE-recovered
+  numbers along it inherit the same in-sample / generous-floor caveats.)
 
 ---
 

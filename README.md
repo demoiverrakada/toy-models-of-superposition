@@ -111,8 +111,9 @@ ground truth now, so we use the real-LLM metrics:
   Recovered clean, monosemantic features: *"not X **anymore**"* (relief),
   *"but it was too **late**"*, a *sadness* feature, *"Once upon a time"* (story
   openings), *"Woof"*/animal sounds, *"Mr."*. → `phase3_sae.png`
-- **Sparsity/faithfulness frontier** — sweeping L1 trades sparsity for fidelity.
-  → `phase3_frontier.png`
+- **Sparsity/faithfulness frontier** — sweeping L1 (live: a fresh SAE trained
+  and CE-scored at each L1, reusing the loaded model/activations) trades sparsity
+  for fidelity. → `phase3_frontier.png`
 
 ---
 
