@@ -1,0 +1,7 @@
+# Phase 1 & 2 (toy model + SAE) — CPU is fine
+torch==2.13.0
+numpy==2.5.2
+matplotlib==3.11.1
+
+# Phase 3 only (SAE on a real transformer)
+transformers==5.15.1
