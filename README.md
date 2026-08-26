@@ -10,6 +10,24 @@ A from-scratch, three-phase interpretability project:
    residual stream, measure how faithful it is, and read off interpretable
    features.
 
+## What this is — and what it isn't
+
+This is a **learning project, not new research.** It re-creates results that were
+already published — mainly Elhage et al.'s *Toy Models of Superposition* (2022) —
+and trains a sparse autoencoder on top to pull the features back apart. The goal
+was to understand these ideas by building them from scratch, and to be able to
+check the SAE against known answers. That's it.
+
+**Nothing here is novel.** Every number in this repo reproduces prior work; none
+of it is a new finding. Even the most interesting thing it shows — that an SAE's
+reconstruction score can look near-perfect while the features it found are wrong —
+is already well understood in the field, and by now has standard benchmarks built
+around it. So treat this as a clean, honest walk-through of known results, not a
+contribution. If you want to know where the real open questions are, the
+[note at the end](#open-questions--where-this-goes-next) points at them.
+
+---
+
 Everything is written from scratch in raw PyTorch (the toy model and the SAE are
 each ~60 lines), and phases 1–2 run in seconds on a CPU. Phase 3 also runs on
 CPU thanks to the tiny model.
@@ -210,7 +228,9 @@ slice from HuggingFace on first run (cached under `.cache/`, not shipped).
 - **Train/eval overlap** — phase 3 trains and evaluates on overlapping text.
 
 ## Open questions / where this goes next
-Turning this from a strong learning artifact into a research-grade study:
+This project stops at reproduction. Turning it into something that could say
+anything *new* would mean going after questions the field hasn't settled — the
+ground-truth toy setup here is a decent starting point for a few of them:
 
 1. **A sharp question.** e.g. *"How does SAE feature recovery degrade as
    superposition density increases?"* (extend clean/dense/pentagon into a law

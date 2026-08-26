@@ -8,6 +8,12 @@ each part motivates the next.
 This is the pedagogical companion to the [`README`](README.md) (which is the
 quick reference) and the code in [`src/`](src/).
 
+One thing up front: **this is a reproduction, not new research.** Everything below
+explains *known* results and re-derives them from scratch so they're easy to
+understand. None of it is a novel contribution. The value is in seeing clearly how
+the pieces fit — and in being honest about where the toy setting makes the results
+look stronger than they'd be on a real model (Part 6 collects those caveats).
+
 ---
 
 ## Part 0 — The big picture: why this project exists
